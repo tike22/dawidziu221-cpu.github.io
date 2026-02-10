@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>💘 Walentynka</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle, #ffb3c6, #ff4d6d);
+    text-align: center;
+}
+
+h1 {
+    margin-top: 120px;
+    font-size: 36px;
+    color: white;
+    text-shadow: 2px 2px 6px #000;
+}
+
+button {
+    font-size: 22px;
+    padding: 14px 28px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    margin: 30px;
+}
+
+#tak {
+    background-color: #d90429;
+    color: white;
+}
+
+#nie {
+    position: absolute;
+    background-color: #6c757d;
+    color: white;
+}
+
+/* ❤️ Serduszka i róże */
+.heart, .rose {
+    position: absolute;
+    animation: fall linear infinite;
+}
+
+.heart { color: red; }
+.rose { font-size: 32px; }
+
+@keyframes fall {
+    0% { transform: translateY(-50px); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+
+/* 😈 Tekst w prawym górnym rogu */
+.corner-text {
+    position: fixed;
+    top: 10px;
+    right: 12px;
+    font-size: 12px;
+    color: black;
+    opacity: 0.85;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎶 Ukryta muzyka (Grey's Anatomy – Chasing Cars) -->
+<iframe id="music"
+    src=""
+    allow="autoplay"
+    style="display:none">
+</iframe>
+
+<div class="corner-text">
+    i tak Julia byś nie kliknęła tego NIE, to po co próbujesz 😏
+</div>
+
+<h1>🌹 Czy zostaniesz moją walentynką? ❤️</h1>
+
+<button id="tak" onclick="tak()">TAK</button>
+<button id="nie">NIE</button>
+
+<script>
+function tak() {
+    // start muzyki po kliknięciu (wymóg przeglądarek)
+    document.getElementById("music").src =
+        "https://www.youtube.com/embed/Jl5vi9ir49g?autoplay=1&loop=1&playlist=Jl5vi9ir49g";
+
+    document.body.innerHTML =
+        '<h1>💖 Wiedziałem!<br>Uczyniłaś mnie najszczęśliwszym 🥰🌹</h1>';
+}
+
+const nie = document.getElementById("nie");
+nie.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    nie.style.left = x + "px";
+    nie.style.top = y + "px";
+});
+
+function create(symbol, cls, min, max, time) {
+    const el = document.createElement("div");
+    el.className = cls;
+    el.innerHTML = symbol;
+    el.style.left = Math.random() * window.innerWidth + "px";
+    el.style.fontSize = (Math.random() * (max - min) + min) + "px";
+    el.style.animationDuration = time + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), time * 1000);
+}
+
+setInterval(() => create("❤️", "heart", 18, 28, 6), 300);
+setInterval(() => create("🌹", "rose", 26, 36, 7), 700);
+</script>
+
+</body>
+</html>
